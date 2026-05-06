@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AliG Takeaway — Burgers, Doners & Stone-Baked Pizza in Kilkee</title>
+<meta name="description" content="AliG Takeaway, 10 Strand Line, Kilkee, Co. Clare. Hand-pressed beef burgers, freshly cut doners, stone-baked pizzas with dough made daily. Open 7 days, 3pm–11pm." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- BRAND TOKENS ----------
+     Pulled directly from the AliG logo:
+     vivid green oval, vivid red half, white wordmark, black outline */
+  :root{
+    --green:        #1f8b3e;
+    --green-deep:   #156b2e;
+    --green-dark:   #0e4a1f;
+    --red:          #d8252a;
+    --red-deep:     #a51a1f;
+    --cream:        #fbf6ec;
+    --paper:        #ffffff;
+    --ink:          #0a0a0a;
+    --gold:         #f3c344;
+
+    --display: 'Bowlby One', Impact, sans-serif;
+    --serif:   'Fraunces', Georgia, serif;
+    --mono:    'DM Mono', ui-monospace, monospace;
+
+    --max: 1400px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: var(--serif);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before{
+    content:""; position: fixed; inset:0; pointer-events:none; z-index: 999;
+    opacity: .06; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ display:block; max-width:100%; }
+
+  /* ---------- NAV ---------- */
+  .nav{ position: sticky; top:0; z-index: 100; background: var(--paper); border-bottom: 3px solid var(--ink); }
+  .nav__inner{ max-width: var(--max); margin: 0 auto; padding: 12px 28px; display: flex; align-items: center; gap: 32px; }
+  .nav__logo{ display:flex; align-items:center; gap:14px; }
+  .nav__logo img{ height: 56px; width: auto; }
+  .nav__links{
+    display:flex; gap: 28px;
+    font-family: var(--mono); font-size: 13px;
+    text-transform: uppercase; letter-spacing: .12em;
+    margin-left: auto;
+  }
+  .nav__links a{ position:relative; padding: 4px 0; transition: color .2s; }
+  .nav__links a:hover{ color: var(--red); }
+  .nav__links a::after{
+    content:""; position:absolute; left:0; bottom:-4px;
+    width:0; height:2px; background: var(--green);
+    transition: width .25s ease;
+  }
+  .nav__links a:hover::after{ width: 100%; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background: var(--red); color: var(--paper);
+    font-family: var(--display);
+    padding: 12px 22px; border-radius: 999px;
+    font-size: 15px; letter-spacing: .04em;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .15s, box-shadow .15s, background .2s;
+    cursor: pointer;
+  }
+  .btn:hover{ transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); background: var(--red-deep); }
+  .btn--green{ background: var(--green); }
+  .btn--green:hover{ background: var(--green-deep); }
+  .btn--big{ padding: 18px 32px; font-size: 19px; box-shadow: 6px 6px 0 var(--ink); }
+  .btn--big:hover{ box-shadow: 9px 9px 0 var(--ink); }
+
+  /* ---------- TICKER ---------- */
+  .ticker{
+    background: var(--green); color: var(--paper);
+    border-bottom: 3px solid var(--ink);
+    overflow: hidden;
+    font-family: var(--display); font-size: 18px;
+    padding: 11px 0;
+  }
+  .ticker__track{
+    display: flex; gap: 48px; white-space: nowrap;
+    animation: ticker 32s linear infinite;
+    width: max-content;
+  }
+  .ticker .dot{ color: var(--gold); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    color: var(--paper);
+    padding: 70px 28px 110px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--ink);
+  }
+  /* split background — green left, red right diagonal — echoes the logo */
+  .hero::before{
+    content:""; position:absolute; inset:0; z-index:0;
+    background: linear-gradient(105deg, var(--green) 0%, var(--green) 52%, var(--red) 52%, var(--red) 100%);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.08), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(0,0,0,.18), transparent 55%);
+  }
+  .hero__inner{
+    position: relative; z-index: 1;
+    max-width: var(--max); margin: 0 auto;
+    display: grid; grid-template-columns: 1.25fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .hero__eyebrow{
+    font-family: var(--mono); font-size: 13px;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 22px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .hero__eyebrow::before{ content:""; width: 40px; height: 2px; background: var(--gold); }
+  .hero__title{
+    font-family: var(--display);
+    font-size: clamp(54px, 8.6vw, 138px);
+    line-height: .88; letter-spacing: -.02em;
+    margin-bottom: 28px;
+    text-shadow: 4px 4px 0 rgba(0,0,0,.18);
+  }
+  .hero__title em{
+    font-family: var(--serif); font-style: italic; font-weight: 900;
+    color: var(--gold);
+    display: inline-block; transform: rotate(-3deg);
+    text-shadow: none;
+  }
+  .hero__sub{
+    font-size: 19px; line-height: 1.55;
+    max-width: 520px; margin-bottom: 36px;
+    color: rgba(255,255,255,.92);
+  }
+  .hero__ctas{ display:flex; gap: 16px; flex-wrap: wrap; align-items:center; }
+  .hero__phone{
+    font-family: var(--mono); font-size: 13px;
+    color: rgba(255,255,255,.85);
+    display:flex; flex-direction:column; gap:2px;
+    text-transform: uppercase; letter-spacing: .15em;
+  }
+  .hero__phone strong{
+    font-family: var(--display); color: var(--gold);
+    font-size: 19px; letter-spacing: .04em;
+  }
+
+  /* Hero visual: actual logo on a circular badge */
+  .hero__visual{ position: relative; aspect-ratio: 1/1; display:flex; align-items:center; justify-content:center; }
+  .logo-disc{
+    position: relative; width: 86%; aspect-ratio: 1/1;
+    background: var(--paper);
+    border-radius: 50%;
+    border: 4px solid var(--ink);
+    box-shadow: 14px 14px 0 var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    animation: float 5s ease-in-out infinite;
+    overflow: hidden;
+  }
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(-2deg); }
+    50%{ transform: translateY(-12px) rotate(2deg); }
+  }
+  .logo-disc img{ width: 80%; height: auto; }
+  .logo-ring{ position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; }
+  .logo-ring svg{ width: 100%; height: 100%; animation: spinSlow 22s linear infinite; }
+  .logo-ring text{
+    font-family: var(--mono);
+    font-size: 13px; fill: var(--paper);
+    letter-spacing: .25em; text-transform: uppercase;
+  }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  .spark{ position:absolute; pointer-events:none; }
+  .spark--1{ top: 8%; left: -2%; color: var(--gold); font-size: 40px; animation: float 4s ease-in-out infinite; }
+  .spark--2{ bottom: 4%; right: 0; color: var(--paper); font-size: 30px; animation: float 5.5s ease-in-out infinite reverse; }
+  .spark--3{ top: 50%; right: -4%; color: var(--gold); font-size: 26px; animation: float 6s ease-in-out infinite; }
+
+  /* ---------- SECTION SHELL ---------- */
+  .section{ max-width: var(--max); margin: 0 auto; padding: 110px 28px; }
+  .section__label{
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: .3em; text-transform: uppercase;
+    color: var(--red);
+    display:flex; align-items:center; gap:12px; margin-bottom: 18px;
+  }
+  .section__label::before{ content:"●"; color: var(--green); }
+  .section__title{
+    font-family: var(--display);
+    font-size: clamp(44px, 6vw, 92px);
+    line-height: .9; letter-spacing: -.01em;
+    margin-bottom: 24px; max-width: 900px;
+  }
+  .section__title em{ font-family: var(--serif); font-style: italic; color: var(--red); font-weight: 900; }
+  .section__intro{ font-size: 19px; max-width: 620px; color: #2a2a2a; margin-bottom: 56px; }
+
+  /* ---------- ABOUT ---------- */
+  .eat{ background: var(--paper); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  .eat__grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .eat__copy h2{
+    font-family: var(--display);
+    font-size: clamp(54px, 7vw, 110px);
+    line-height: .88; margin-bottom: 28px;
+  }
+  .eat__copy h2 em{ font-family: var(--serif); font-style: italic; color: var(--red); }
+  .eat__copy p{ font-size: 18px; margin-bottom: 18px; color: #2a2a2a; }
+  .eat__copy p strong{ color: var(--ink); font-weight: 700; }
+  .eat__stats{
+    margin-top: 36px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    border-top: 2px solid var(--ink); padding-top: 28px;
+  }
+  .eat__stat strong{ display:block; font-family: var(--display); font-size: 44px; line-height: 1; color: var(--green); }
+  .eat__stat:nth-child(2) strong{ color: var(--red); }
+  .eat__stat:nth-child(3) strong{ color: var(--gold); -webkit-text-stroke: 1.5px var(--ink); }
+  .eat__stat span{
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .2em; text-transform: uppercase; color: #555;
+  }
+
+  .eat__visual{ position: relative; }
+  .storefront{
+    position: relative;
+    border: 3px solid var(--ink);
+    box-shadow: 14px 14px 0 var(--green);
+    overflow: hidden;
+    transform: rotate(-1.5deg);
+  }
+  .storefront img{ width: 100%; height: auto; display: block; }
+  .storefront__tape{
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+    background: var(--gold);
+    padding: 6px 36px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(0,0,0,.25);
+    border: 2px solid var(--ink);
+  }
+  .storefront__caption{
+    position: absolute; bottom: 14px; left: 14px; right: 14px;
+    background: var(--ink); color: var(--paper);
+    padding: 12px 16px;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: .15em; text-transform: uppercase;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 2px solid var(--paper);
+  }
+  .storefront__caption span:last-child{ color: var(--gold); }
+
+  /* ---------- MENU ---------- */
+  .menu{ background: var(--ink); color: var(--cream); border-bottom: 3px solid var(--ink); }
+  .menu .section__title{ color: var(--cream); }
+  .menu .section__intro{ color: rgba(251,246,236,.75); }
+  .menu .section__label{ color: var(--gold); }
+  .menu .section__label::before{ color: var(--green); }
+
+  .menu__grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .item{
+    background: #181818;
+    border: 2px solid rgba(251,246,236,.12);
+    padding: 28px 24px 24px;
+    position: relative; overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease, background .25s;
+  }
+  .item:hover{ transform: translateY(-6px); border-color: var(--green); background: #1c1c1c; }
+  .item__icon{
+    width: 86px; height: 86px; margin-bottom: 22px;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--paper); border-radius: 50%;
+    border: 3px solid var(--ink);
+    transition: transform .3s ease;
+  }
+  .item:hover .item__icon{ transform: rotate(-12deg) scale(1.05); }
+  .item__icon svg{ width: 54px; height: 54px; }
+  .item__name{ font-family: var(--display); font-size: 28px; line-height: 1; margin-bottom: 10px; }
+  .item__desc{ font-size: 14px; color: rgba(251,246,236,.65); margin-bottom: 20px; min-height: 60px; }
+  .item__tags{
+    display:flex; gap: 8px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: .15em; text-transform: uppercase;
+  }
+  .item__tags span{ padding: 4px 10px; background: rgba(31,139,62,.18); color: #6dd687; border-radius: 999px; }
+  .item__tags .hot{ background: rgba(216,37,42,.2); color: #ff7378; }
+
+  /* ---------- HOW ---------- */
+  .how{
+    background: var(--red); color: var(--paper);
+    border-bottom: 3px solid var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .how::after{
+    content:"★"; position:absolute;
+    font-size: 600px; line-height: .8;
+    right: -120px; bottom: -180px;
+    color: rgba(255,255,255,.07); pointer-events: none;
+  }
+  .how .section__title{ color: var(--paper); }
+  .how .section__label{ color: var(--gold); }
+  .how .section__label::before{ color: var(--paper); }
+
+  .steps{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .step{
+    background: var(--paper); color: var(--ink);
+    padding: 36px 30px 32px;
+    border: 3px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .step:hover{ transform: translate(-4px,-4px); box-shadow: 12px 12px 0 var(--ink); }
+  .step__num{ font-family: var(--display); font-size: 90px; line-height: .85; color: var(--green); margin-bottom: 12px; }
+  .step:nth-child(2) .step__num{ color: var(--red); }
+  .step:nth-child(3) .step__num{ color: var(--gold); -webkit-text-stroke: 2px var(--ink); }
+  .step__title{ font-family: var(--display); font-size: 26px; margin-bottom: 10px; }
+  .step__desc{ font-size: 15px; color: #444; }
+
+  /* ---------- VISIT ---------- */
+  .visit{ background: var(--cream); }
+  .visit__grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: stretch; }
+  .visit__info{ display: flex; flex-direction: column; gap: 28px; }
+  .visit__block{ border-top: 2px solid var(--ink); padding-top: 22px; }
+  .visit__block h3{
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: .25em; text-transform: uppercase;
+    margin-bottom: 12px; color: #555;
+  }
+  .visit__block p, .visit__block a{
+    font-family: var(--serif); font-size: 22px; line-height: 1.4; color: var(--ink);
+  }
+  .visit__block a:hover{ color: var(--red); }
+
+  .hours{ list-style: none; }
+  .hours li{
+    display:flex; justify-content: space-between;
+    padding: 10px 0; font-size: 17px;
+    border-bottom: 1px dashed rgba(0,0,0,.18);
+  }
+  .hours li:last-child{ border-bottom: none; }
+  .hours .day{ font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+  .hours .time{ font-weight: 700; }
+  .hours .open-now{ color: var(--green-deep); font-family: var(--mono); font-size: 12px; letter-spacing:.15em; }
+
+  .map-card{
+    background: var(--green); color: var(--paper);
+    border: 3px solid var(--ink);
+    padding: 36px;
+    box-shadow: 12px 12px 0 var(--red);
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 480px; position: relative; overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .map-card:hover{ transform: translate(-4px,-4px); box-shadow: 16px 16px 0 var(--red); }
+  .map-card svg.map{ width: 100%; height: auto; margin: 18px 0; filter: drop-shadow(3px 3px 0 var(--ink)); }
+  .map-card__title{ font-family: var(--display); font-size: 36px; line-height: .9; margin-bottom: 6px; }
+  .map-card__sub{
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background: var(--ink); color: var(--cream);
+    padding: 80px 28px 30px;
+    border-top: 6px solid var(--green);
+    position: relative;
+  }
+  footer::before{
+    content:""; position: absolute; top: -6px; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--green) 33.33%, var(--paper) 33.33%, var(--paper) 66.66%, var(--red) 66.66%, var(--red) 100%);
+  }
+  .footer__inner{ max-width: var(--max); margin: 0 auto; }
+  .footer__top{ display: flex; align-items: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
+  .footer__top img{ height: 90px; width: auto; }
+  .footer__big{
+    font-family: var(--display);
+    font-size: clamp(70px, 14vw, 220px);
+    line-height: .82; letter-spacing: -.03em;
+    color: var(--cream);
+    border-bottom: 2px solid rgba(251,246,236,.15);
+    padding-bottom: 30px; margin-bottom: 30px;
+  }
+  .footer__big .g{ color: var(--green); }
+  .footer__big .r{ color: var(--red); }
+  .footer__row{
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: rgba(251,246,236,.6);
+  }
+  .footer__row a:hover{ color: var(--gold); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero__inner, .eat__grid, .visit__grid{ grid-template-columns: 1fr; gap: 50px; }
+    .hero::before{
+      background: linear-gradient(180deg, var(--green) 0%, var(--green) 60%, var(--red) 60%, var(--red) 100%);
+    }
+    .menu__grid{ grid-template-columns: repeat(2, 1fr); }
+    .steps{ grid-template-columns: 1fr; }
+    .nav__links{ display: none; }
+    .hero{ padding: 50px 20px 80px; }
+    .section{ padding: 80px 20px; }
+    .nav__logo img{ height: 44px; }
+  }
+  @media (max-width: 560px){
+    .menu__grid{ grid-template-columns: 1fr; }
+    .eat__stats{ grid-template-columns: 1fr 1fr; }
+    .nav__inner{ padding: 10px 16px; gap: 12px; }
+    .footer__top img{ height: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo"><img src="logo.png" alt="AliG Takeaway"></a>
+    <div class="nav__links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+      <a href="#hours">Hours</a>
+    </div>
+    <a href="https://aligkilkee.com/app/#/menu" class="btn">Order Now →</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker__track">
+    <span>★ Made Fresh Daily</span><span class="dot">●</span>
+    <span>100% Halal</span><span class="dot">●</span>
+    <span>Fresh Dough Daily</span><span class="dot">●</span>
+    <span>Open 7 Days · 3pm – 11pm</span><span class="dot">●</span>
+    <span>Collection from Strand Line, Kilkee</span><span class="dot">●</span>
+    <span>★ Made Fresh Daily</span><span class="dot">●</span>
+    <span>100% Halal</span><span class="dot">●</span>
+    <span>Fresh Dough Daily</span><span class="dot">●</span>
+    <span>Open 7 Days · 3pm – 11pm</span><span class="dot">●</span>
+    <span>Collection from Strand Line, Kilkee</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <div class="hero__eyebrow">Kilkee · Co. Clare · Established on Strand Line</div>
+      <h1 class="hero__title">SERIOUSLY <em>great</em><br>BURGERS.<br>EVERY DAY.</h1>
+      <p class="hero__sub">Hand-pressed beef burgers. Doners off the spit. Pizza dough made fresh every morning and baked on stone. Served from 3pm, every day of the week.</p>
+      <div class="hero__ctas">
+        <a href="https://aligkilkee.com/app/#/menu" class="btn btn--big">Order Online</a>
+        <div class="hero__phone">
+          Call to order
+          <strong>+353 86 722 2007</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <span class="spark spark--1">★</span>
+      <span class="spark spark--2">●</span>
+      <span class="spark spark--3">★</span>
+
+      <div class="logo-ring">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <path id="circlePath" d="M 100,100 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0"/>
+          </defs>
+          <text>
+            <textPath href="#circlePath" startOffset="0">BURGER&#160;&#160;★&#160;&#160;KEBAB&#160;&#160;★&#160;&#160;PIZZA&#160;&#160;★&#160;&#160;WRAP&#160;&#160;★&#160;&#160;</textPath>
+          </text>
+        </svg>
+      </div>
+
+      <div class="logo-disc">
+        <img src="logo.png" alt="AliG Takeaway logo" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="eat" id="about">
+  <div class="section">
+    <div class="eat__grid">
+      <div class="eat__copy">
+        <div class="section__label">How We Cook</div>
+        <h2>Made fresh. <em>Cooked to order.</em></h2>
+        <p>We use Irish beef, hand-pressed thin so the edges crisp on the iron. Doners go on the spit each morning and get carved to order. Pizza dough is made daily and baked on stone — no part-baked bases, no microwaves.</p>
+        <p>Our beef patties are pressed by hand. Pizza dough is mixed and rested daily, then baked on stone — not part-baked, not microwaved. All our meat is halal-certified, and we're happy to walk you through any ingredient if you ask at the counter.</p>
+
+        <div class="eat__stats">
+          <div class="eat__stat"><strong>Daily</strong><span>Fresh Dough</span></div>
+          <div class="eat__stat"><strong>Stone</strong><span>Baked Pizza</span></div>
+          <div class="eat__stat"><strong>Irish</strong><span>Beef &amp; Chicken</span></div>
+        </div>
+      </div>
+
+      <div class="eat__visual">
+        <div class="storefront">
+          <div class="storefront__tape">★ Strand Line · Kilkee ★</div>
+          <img src="storefront.png" alt="AliG Takeaway storefront in Kilkee at dusk, with the Irish flag flying" />
+          <div class="storefront__caption">
+            <span>10 Strand Line, Kilkee</span>
+            <span>EST. KILKEE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="section">
+    <div class="section__label">The Menu</div>
+    <h2 class="section__title">Four food groups.<br>One serious obsession.</h2>
+    <p class="section__intro">Burgers cooked to order. Doners off the spit. Pizzas pulled bubbling from the stone. Wraps that don't fall apart. Pick your weapon.</p>
+
+    <div class="menu__grid">
+      <div class="item">
+        <div class="item__icon">
+          <svg viewBox="0 0 64 64">
+            <path d="M8 28 Q32 4 56 28 Z" fill="#d99548"/>
+            <ellipse cx="22" cy="20" rx="2" ry="1" fill="#fff5d6"/>
+            <ellipse cx="32" cy="14" rx="2" ry="1" fill="#fff5d6"/>
+            <ellipse cx="42" cy="20" rx="2" ry="1" fill="#fff5d6"/>
+            <rect x="10" y="28" width="44" height="4" fill="#1f8b3e"/>
+            <rect x="10" y="32" width="44" height="6" fill="#f3c344"/>
+            <rect x="10" y="38" width="44" height="8" fill="#5a2818"/>
+            <rect x="10" y="44" width="44" height="3" fill="#d8252a"/>
+            <path d="M 8 47 Q 32 61 56 47 Z" fill="#d99548"/>
+          </svg>
+        </div>
+        <h3 class="item__name">Beef Burgers</h3>
+        <p class="item__desc">Irish beef pressed thin on a screaming hot iron. Crispy edges, juicy middle, our house seasoning, your name on it.</p>
+        <div class="item__tags"><span>Beef</span><span>Halal</span><span class="hot">Bestseller</span></div>
+      </div>
+
+      <div class="item">
+        <div class="item__icon">
+          <svg viewBox="0 0 64 64">
+            <ellipse cx="32" cy="34" rx="22" ry="20" fill="#d99548"/>
+            <ellipse cx="32" cy="34" rx="22" ry="20" fill="none" stroke="#a86b2a" stroke-width="2"/>
+            <path d="M 16 26 L 48 26 M 14 32 L 50 32 M 14 38 L 50 38 M 16 44 L 48 44" stroke="#5a2818" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="14" r="3" fill="#d8252a"/>
+          </svg>
+        </div>
+        <h3 class="item__name">Doner Kebabs</h3>
+        <p class="item__desc">Off the rotating spit, into warm flatbread, salad, sauces, your soul. Mild, medium, or proper spicy.</p>
+        <div class="item__tags"><span>Three Heats</span><span>Halal</span></div>
+      </div>
+
+      <div class="item item--feature">
+        <div class="item__icon">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="26" fill="#f0c279"/>
+            <circle cx="32" cy="32" r="22" fill="#d8252a"/>
+            <circle cx="22" cy="24" r="3" fill="#f3c344"/>
+            <circle cx="42" cy="22" r="3" fill="#f3c344"/>
+            <circle cx="38" cy="40" r="3" fill="#f3c344"/>
+            <circle cx="22" cy="42" r="2.5" fill="#1f8b3e"/>
+            <circle cx="32" cy="32" r="2.5" fill="#1f8b3e"/>
+          </svg>
+        </div>
+        <h3 class="item__name">Stone-Baked Pizza</h3>
+        <p class="item__desc">Dough made from scratch every morning, rested until it's airy. Topped with full-fat mozzarella, vine tomato sauce, and your pick of toppings — then baked on stone until the crust blisters. 9", 12" and 14" sizes.</p>
+        <div class="item__tags"><span>Fresh Dough Daily</span><span>Stone-Baked</span><span>Veggie Options</span></div>
+      </div>
+
+      <div class="item">
+        <div class="item__icon">
+          <svg viewBox="0 0 64 64">
+            <path d="M 14 18 Q 14 14 18 14 L 50 14 L 50 50 Q 50 54 46 54 L 14 54 Z" fill="#f0c279"/>
+            <path d="M 18 22 L 46 22 L 46 26 L 18 26 Z" fill="#1f8b3e"/>
+            <path d="M 18 28 L 46 28 L 46 36 L 18 36 Z" fill="#a51a1f"/>
+            <path d="M 18 38 L 46 38 L 46 42 L 18 42 Z" fill="#f3c344"/>
+          </svg>
+        </div>
+        <h3 class="item__name">Loaded Wraps</h3>
+        <p class="item__desc">Everything you love, swaddled in a warm flatbread. One-handed eating that doesn't betray you halfway through.</p>
+        <div class="item__tags"><span>Chicken</span><span>Beef</span><span>Veggie</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 60px; text-align:center;">
+      <a href="https://aligkilkee.com/app/#/menu" class="btn btn--green btn--big">See the full menu →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <div class="section">
+    <div class="section__label">How It Works</div>
+    <h2 class="section__title">Easy as 1 · 2 · 3.</h2>
+    <p class="section__intro" style="color: rgba(255,255,255,.9)">No app gymnastics. No mystery fees. Order online, walk over, eat happy.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">01</div>
+        <h3 class="step__title">Feeling hungry?</h3>
+        <p class="step__desc">Tap our online menu. Build your order. Throw in a side. Maybe two. We won't judge.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">02</div>
+        <h3 class="step__title">Collection only</h3>
+        <p class="step__desc">We get cooking the moment you confirm. Pop down to 10 Strand Line when it's ready — fresh, never sitting.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">03</div>
+        <h3 class="step__title">Enjoy your meal</h3>
+        <p class="step__desc">Find a bench by the bay. Or the car. Or the couch. Try not to inhale it. (You will inhale it.)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="section">
+    <div class="section__label">Find Us</div>
+    <h2 class="section__title">Strand Line.<br>Kilkee. <em>Co. Clare.</em></h2>
+
+    <div class="visit__grid">
+      <div class="visit__info">
+        <div class="visit__block">
+          <h3>The Address</h3>
+          <p>10 Strand Line, Dough,<br>Kilkee, Co. Clare,<br>V15 WA40, Ireland</p>
+        </div>
+
+        <div class="visit__block">
+          <h3>Orders &amp; Enquiries</h3>
+          <p>
+            <a href="tel:+353867222007">+353 86 722 2007</a><br>
+            <a href="tel:+353659083516">+353 65 908 3516</a>
+          </p>
+        </div>
+
+        <div class="visit__block">
+          <h3>Email</h3>
+          <p><a href="mailto:aligfastfood@gmail.com">aligfastfood@gmail.com</a></p>
+        </div>
+
+        <div class="visit__block" id="hours">
+          <h3>Opening Hours</h3>
+          <ul class="hours">
+            <li><span class="day">Mon – Sun</span> <span class="time">3:00 pm — 11:00 pm</span></li>
+            <li><span class="day">Right now</span> <span class="time open-now" id="liveStatus">● Checking…</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=AliG+Takeaway+Kilkee+V15+WA40" target="_blank" rel="noopener" class="map-card">
+        <div>
+          <div class="map-card__sub">Latitude 52.6833° N · Longitude 9.6450° W</div>
+          <div class="map-card__title">10 Strand Line<br>Kilkee, Co. Clare</div>
+        </div>
+
+        <svg class="map" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="280" fill="#0e4a1f"/>
+          <path d="M 0 180 Q 80 160 140 175 Q 200 195 260 170 Q 320 150 400 165 L 400 280 L 0 280 Z" fill="#0a3a18"/>
+          <path d="M 0 180 Q 80 160 140 175 Q 200 195 260 170 Q 320 150 400 165" fill="none" stroke="#f3c344" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M 60 50 L 380 90" stroke="#0a2a12" stroke-width="2"/>
+          <path d="M 100 30 L 220 200" stroke="#0a2a12" stroke-width="2"/>
+          <path d="M 30 110 L 380 130" stroke="#0a2a12" stroke-width="2"/>
+          <path d="M 200 40 L 280 220" stroke="#0a2a12" stroke-width="2"/>
+          <g transform="translate(350, 230)">
+            <circle r="22" fill="none" stroke="#fbf6ec" stroke-width="1" opacity=".5"/>
+            <path d="M 0 -18 L 4 0 L 0 4 L -4 0 Z" fill="#d8252a"/>
+            <path d="M 0 18 L 4 0 L 0 -4 L -4 0 Z" fill="#fbf6ec" opacity=".5"/>
+            <text x="0" y="-26" text-anchor="middle" fill="#fbf6ec" font-family="monospace" font-size="9">N</text>
+          </g>
+          <g transform="translate(200,140)">
+            <circle r="14" fill="#d8252a" opacity=".25"/>
+            <circle r="8" fill="#d8252a"/>
+            <circle r="3" fill="#fbf6ec"/>
+            <text y="32" text-anchor="middle" fill="#f3c344" font-family="'Bowlby One',sans-serif" font-size="14">ALIG</text>
+          </g>
+        </svg>
+
+        <div style="display:flex; justify-content: space-between; align-items:center; margin-top: 14px;">
+          <span style="font-family: var(--mono); font-size: 12px; letter-spacing:.2em; text-transform:uppercase; color: var(--gold);">Open in Maps →</span>
+          <span style="font-family: var(--mono); font-size: 11px; letter-spacing:.2em; color: rgba(251,246,236,.6);">V15 WA40</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer__inner">
+    <div class="footer__top">
+      <img src="logo.png" alt="AliG Takeaway" />
+      <div style="font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(251,246,236,.6);">
+        Kilkee · Co. Clare<br>Burger · Kebab · Pizza · Wrap
+      </div>
+    </div>
+    <div class="footer__big">EAT.<br><span class="g">ENJOY.</span><br>RE<span class="r">PEAT</span>.</div>
+    <div class="footer__row">
+      <span>© AliG Takeaway · Kilkee, Co. Clare</span>
+      <span>
+        <a href="#menu">Menu</a> ·
+        <a href="#about">About</a> ·
+        <a href="#visit">Visit</a> ·
+        <a href="https://aligkilkee.com/app/#/menu">Order</a>
+      </span>
+      <span>Made with mustard &amp; mayhem</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Live "open now" — daily 15:00 to 23:00 Europe/Dublin
+  (function(){
+    const el = document.getElementById('liveStatus');
+    if(!el) return;
+    function check(){
+      const now = new Date();
+      const irl = new Date(now.toLocaleString('en-GB', { timeZone: 'Europe/Dublin' }));
+      const minutes = irl.getHours()*60 + irl.getMinutes();
+      const open = 15*60, close = 23*60;
+      if(minutes >= open && minutes < close){
+        el.textContent = '● Open · closes 11:00 pm';
+        el.style.color = 'var(--green-deep)';
+      } else if (minutes < open) {
+        const mins = open - minutes;
+        const hrs = Math.floor(mins/60), rem = mins % 60;
+        el.textContent = `○ Closed · opens in ${hrs}h ${rem}m`;
+        el.style.color = 'var(--red)';
+      } else {
+        el.textContent = '○ Closed · opens 3:00 pm';
+        el.style.color = 'var(--red)';
+      }
+    }
+    check();
+    setInterval(check, 60000);
+  })();
+</script>
+
+</body>
+</html>
